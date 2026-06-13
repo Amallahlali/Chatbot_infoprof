@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Enseignant — Lycée Chawki</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --primary:#4F46E5; --primary-light:#EEF2FF;
+    --success:#10B981; --success-light:#D1FAE5;
+    --warning:#F59E0B; --warning-light:#FEF3C7;
+    --danger:#EF4444;  --danger-light:#FEE2E2;
+    --gray-50:#F9FAFB; --gray-100:#F3F4F6; --gray-200:#E5E7EB;
+    --gray-400:#9CA3AF; --gray-600:#4B5563; --gray-800:#1F2937;
+    --white:#FFFFFF;
+    --shadow:0 1px 3px rgba(0,0,0,.08);
+    --shadow-md:0 4px 6px rgba(0,0,0,.07);
+    --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--gray-50);color:var(--gray-800);}
+
+  .sidebar{position:fixed;top:0;left:0;width:230px;height:100vh;background:var(--white);
+    border-right:1px solid var(--gray-200);display:flex;flex-direction:column;z-index:100;
+    box-shadow:var(--shadow-md);}
+  .sidebar-logo{padding:22px 18px 14px;border-bottom:1px solid var(--gray-200);}
+  .sidebar-logo h1{font-size:14px;color:var(--primary);font-weight:700;}
+  .sidebar-logo p{font-size:11px;color:var(--gray-400);margin-top:2px;}
+  .sidebar-nav{padding:14px 10px;flex:1;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;
+    cursor:pointer;font-size:13px;color:var(--gray-600);margin-bottom:3px;transition:.15s;}
+  .nav-item:hover{background:var(--gray-100);color:var(--gray-800);}
+  .nav-item.active{background:var(--primary-light);color:var(--primary);font-weight:600;}
+  .sidebar-footer{padding:14px 18px;border-top:1px solid var(--gray-200);font-size:11px;color:var(--gray-400);}
+
+  .main{margin-left:230px;min-height:100vh;}
+  .topbar{background:var(--white);border-bottom:1px solid var(--gray-200);padding:14px 24px;
+    display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;}
+  .topbar h2{font-size:17px;font-weight:700;}
+  #last-update{font-size:11px;color:var(--gray-400);}
+  .btn-refresh{background:var(--primary);color:white;border:none;padding:7px 14px;
+    border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:.15s;}
+  .btn-refresh:hover{background:#3730A3;}
+
+  .content{padding:20px 24px;}
+
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+  .stat-card{background:var(--white);border-radius:var(--radius);padding:18px;
+    box-shadow:var(--shadow);border-left:4px solid transparent;transition:.2s;}
+  .stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);}
+  .stat-card.blue{border-color:var(--primary);}
+  .stat-card.green{border-color:var(--success);}
+  .stat-card.amber{border-color:var(--warning);}
+  .stat-card.red{border-color:var(--danger);}
+  .stat-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;
+    justify-content:center;font-size:17px;}
+  .stat-card.blue .stat-icon{background:var(--primary-light);}
+  .stat-card.green .stat-icon{background:var(--success-light);}
+  .stat-card.amber .stat-icon{background:var(--warning-light);}
+  .stat-card.red .stat-icon{background:var(--danger-light);}
+  .stat-value{font-size:30px;font-weight:700;margin-top:10px;line-height:1;}
+  .stat-card.blue .stat-value{color:var(--primary);}
+  .stat-card.green .stat-value{color:var(--success);}
+  .stat-card.amber .stat-value{color:var(--warning);}
+  .stat-card.red .stat-value{color:var(--danger);}
+  .stat-label{font-size:12px;color:var(--gray-400);margin-top:3px;}
+  .stat-sub{font-size:11px;color:var(--gray-400);margin-top:5px;}
+
+  .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+  .chart-card{background:var(--white);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);}
+  .chart-card.full{grid-column:1/-1;}
+  .card-title{font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:14px;
+    display:flex;align-items:center;gap:8px;}
+  .badge-count{background:var(--primary-light);color:var(--primary);
+    font-size:10px;padding:2px 7px;border-radius:20px;}
+  .chart-wrap{position:relative;height:200px;}
+
+  .table-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .table-header{padding:14px 18px;border-bottom:1px solid var(--gray-200);
+    display:flex;justify-content:space-between;align-items:center;}
+  .table-header h3{font-size:13px;font-weight:600;}
+  .table-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th{padding:9px 14px;text-align:left;background:var(--gray-50);font-size:11px;
+    font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.4px;
+    border-bottom:1px solid var(--gray-200);}
+  td{padding:10px 14px;border-bottom:1px solid var(--gray-100);}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:var(--gray-50);}
+
+  .badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;
+    border-radius:20px;font-size:11px;font-weight:600;}
+  .badge.ok{background:var(--success-light);color:#065F46;}
+  .badge.nok{background:var(--danger-light);color:#991B1B;}
+  .badge.cat{background:var(--primary-light);color:var(--primary);}
+
+  .progress{background:var(--gray-200);border-radius:10px;height:5px;}
+  .progress-fill{height:5px;border-radius:10px;transition:.3s;}
+
+  .quiz-item{padding:12px 0;border-bottom:1px solid var(--gray-100);}
+  .quiz-item:last-child{border-bottom:none;}
+  .quiz-item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .quiz-q{font-size:12px;font-weight:500;flex:1;line-height:1.4;}
+  .quiz-taux{font-size:15px;font-weight:700;white-space:nowrap;}
+  .quiz-meta{display:flex;gap:12px;margin-top:5px;font-size:11px;color:var(--gray-400);}
+
+  .tabs{display:flex;gap:3px;background:var(--gray-100);padding:3px;
+    border-radius:9px;margin-bottom:16px;width:fit-content;}
+  .tab-btn{padding:6px 14px;border-radius:7px;cursor:pointer;font-size:12px;
+    font-weight:500;color:var(--gray-600);background:transparent;border:none;transition:.15s;}
+  .tab-btn.active{background:var(--white);color:var(--primary);box-shadow:var(--shadow);}
+
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .empty{text-align:center;padding:32px;color:var(--gray-400);font-size:13px;}
+  .spinner{display:inline-block;width:18px;height:18px;border:2px solid var(--gray-200);
+    border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .loading-row{text-align:center;padding:24px;}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>📊 Dashboard Enseignant</h1>
+    <p>Lycée Chawki — Casablanca</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" onclick="showPanel('overview')"><span>🏠</span> Vue générale</div>
+    <div class="nav-item" onclick="showPanel('conversations')"><span>💬</span> Conversations</div>
+    <div class="nav-item" onclick="showPanel('quiz')"><span>📊</span> Quiz Stats</div>
+    <div class="nav-item" onclick="showPanel('quizlog')"><span>📋</span> Détail Quiz</div>
+    <div class="nav-item" onclick="showPanel('eleves')"><span>👨‍🎓</span> Suivi Apprenants</div>
+  </nav>
+  <div class="sidebar-footer">Chatbot Informatique TC</div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <h2 id="page-title">Vue générale</h2>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span id="last-update">—</span>
+      <button class="btn-refresh" onclick="loadAll()">🔄 Actualiser</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Overview -->
+    <div id="panel-overview" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-top"><div><div class="stat-value" id="nb-abonnes">—</div>
+            <div class="stat-label">Apprenants abonnés</div></div>
+            <div class="stat-icon">👨‍🎓</div></div>
+          <div class="stat-sub">Abonnés notifications</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-top"><div><div class="stat-value" id="nb-questions">—</div>
+            <div class="stat-label">Questions posées</div></div>
+            <div class="stat-icon">💬</div></div>
+          <div class="stat-sub">Aujourd'hui</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-top"><div><div class="stat-value" id="nb-quiz-jour">—</div>
+            <div class="stat-label">Quiz répondus</div></div>
+            <div class="stat-icon">🎯</div></div>
+          <div class="stat-sub">Aujourd'hui</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-top"><div><div class="stat-value" id="taux-global">—%</div>
+            <div class="stat-label">Taux de réussite</div></div>
+            <div class="stat-icon">✅</div></div>
+          <div class="stat-sub">Quiz du jour</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="card-title">📅 Répartition par catégorie <span class="badge-count" id="badge-count">0</span></div>
+          <div class="chart-wrap"><canvas id="chartCategories"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-title">👨‍🎓 État d'avancement global des apprenants</div>
+          <div id="chart-eleves-avancement" style="padding:4px 0"></div>
+        </div>
+        <div class="chart-card full">
+          <div class="card-title">💬 Activité des 7 derniers jours</div>
+          <div class="chart-wrap"><canvas id="chartActivite"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header"><h3>🔴 Questions difficiles — aujourd'hui</h3></div>
+        <div style="padding:0 18px 4px" id="top-difficiles">
+          <p class="empty"><span class="spinner"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conversations -->
+    <div id="panel-conversations" class="tab-panel">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>💬 Historique des questions posées</h3>
+          <span id="conv-count" style="font-size:11px;color:var(--gray-400)"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Apprenant</th><th>Question</th><th>Réponse Claude AI</th><th>Date</th></tr></thead>
+            <tbody id="conv-body"><tr><td colspan="4" class="loading-row"><span class="spinner"></span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Stats -->
+    <div id="panel-quiz" class="tab-panel">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchFilter(this,'0')">Tout</button>
+        <button class="tab-btn" onclick="switchFilter(this,'1')">Aujourd'hui</button>
+      </div>
+      <div id="quiz-stats-list"><p class="empty"><span class="spinner"></span></p></div>
+    </div>
+
+    <!-- Détail Quiz -->
+    <div id="panel-quizlog" class="tab-panel">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>📋 Détail des réponses</h3>
+          <span id="quizlog-count" style="font-size:11px;color:var(--gray-400)"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Apprenant</th><th>Catégorie</th><th>Question</th><th>Réponse choisie</th><th>Bonne réponse</th><th>Résultat</th><th>Heure</th></tr></thead>
+            <tbody id="quizlog-body"><tr><td colspan="7" class="loading-row"><span class="spinner"></span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Suivi Élèves -->
+    <div id="panel-eleves" class="tab-panel">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>👨‍🎓 Suivi individuel des apprenants</h3>
+          <span id="eleves-count" style="font-size:11px;color:var(--gray-400)"></span>
+        </div>
+
+        <!-- Cartes élèves -->
+        <div id="eleves-grid" style="padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;">
+          <p class="empty"><span class="spinner"></span></p>
+        </div>
+
+        <!-- Tableau détaillé -->
+        <div style="padding:0 18px 4px;margin-top:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:12px;border-top:1px solid var(--gray-100);padding-top:16px;">
+            📊 Tableau récapitulatif
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Apprenant</th>
+                  <th>Statut</th>
+                  <th>Questions posées</th>
+                  <th>Quiz répondus</th>
+                  <th>Taux réussite</th>
+                  <th>Activité aujourd'hui</th>
+                  <th>Dernière activité</th>
+                </tr>
+              </thead>
+              <tbody id="eleves-tbody">
+                <tr><td colspan="7" class="loading-row"><span class="spinner"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+let chartCat, chartReussite, chartActivite;
+const panels=['overview','conversations','quiz','quizlog','eleves'];
+const titles={overview:'Vue générale',conversations:'Conversations',quiz:'Quiz Stats',quizlog:'Détail Quiz',eleves:'Suivi Élèves'};
+
+function showPanel(name){
+  panels.forEach(p=>{
+    document.getElementById('panel-'+p).classList.toggle('active',p===name);
+    document.querySelectorAll('.nav-item')[panels.indexOf(p)].classList.toggle('active',p===name);
+  });
+  document.getElementById('page-title').textContent=titles[name];
+  if(name==='conversations')loadConversations();
+  if(name==='quiz')loadQuizStats('0');
+  if(name==='quizlog')loadQuizLog();
+  if(name==='eleves')loadEleves();
+}
+
+let _filter='0';
+function switchFilter(btn,val){
+  document.querySelectorAll('#panel-quiz .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');_filter=val;loadQuizStats(val);
+}
+
+async function api(url){try{return await fetch(url).then(r=>r.json());}catch{return[];}}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function stripEmoji(s){return s.replace(/[\u{1F300}-\u{1FFFF}]/gu,'').replace(/[🎯📊🌐🗄️🔒🐍📝📅💡✅❌]/g,'').trim();}
+
+async function loadResume(){
+  const d=await api('/api/resume');
+  document.getElementById('nb-abonnes').textContent=d.apprenants_abonnes??'—';
+  document.getElementById('nb-questions').textContent=d.questions_posees_aujourd_hui??'—';
+  document.getElementById('nb-quiz-jour').textContent=d.quiz_repondus_aujourd_hui??'—';
+  const t=d.taux_reussite_global??null;
+  document.getElementById('taux-global').textContent=t!==null?t+'%':'—%';
+  document.getElementById('last-update').textContent='Mis à jour : '+new Date().toLocaleTimeString('fr-FR');
+}
+
+async function loadCharts(){
+  const data=await api('/api/quiz-stats?today=0');
+  document.getElementById('badge-count').textContent=data.length;
+  const colors=['#4F46E5','#10B981','#F59E0B','#EF4444','#3B82F6','#8B5CF6','#EC4899'];
+  const cats={};
+  data.forEach(q=>{cats[q.category]=(cats[q.category]||0)+q.total;});
+
+  if(chartCat)chartCat.destroy();
+  chartCat=new Chart(document.getElementById('chartCategories'),{
+    type:'doughnut',
+    data:{labels:Object.keys(cats).map(stripEmoji),datasets:[{
+      data:Object.values(cats),backgroundColor:colors,borderWidth:2,borderColor:'#fff'
+    }]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:10}}}}
+  });
+
+  const top8=data.slice(-8).reverse();
+  // Charger et afficher l'avancement des élèves dans la carte
+  await loadElevesAvancement();
+
+  const conv=await api('/api/conversations?limit=500');
+  const quiz=await api('/api/quiz-log?limit=500');
+  const days=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}
+  const labels=days.map(d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}));
+
+  if(chartActivite)chartActivite.destroy();
+  chartActivite=new Chart(document.getElementById('chartActivite'),{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Questions AI',data:days.map(d=>conv.filter(c=>(c.date||'').startsWith(d)).length),
+        borderColor:'#4F46E5',backgroundColor:'rgba(79,70,229,.1)',fill:true,tension:.4,pointRadius:4},
+      {label:'Réponses Quiz',data:days.map(d=>quiz.filter(q=>(q.date||'').startsWith(d)).length),
+        borderColor:'#10B981',backgroundColor:'rgba(16,185,129,.1)',fill:true,tension:.4,pointRadius:4},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}}},
+      scales:{y:{beginAtZero:true,grid:{color:'#F3F4F6'}},x:{grid:{display:false}}}}
+  });
+}
+
+async function loadTopDifficiles(){
+  const data=await api('/api/quiz-stats?today=1');
+  const el=document.getElementById('top-difficiles');
+  if(!data.length){el.innerHTML='<p class="empty">Aucune réponse enregistrée aujourd\'hui.</p>';return;}
+  el.innerHTML=data.slice(0,5).map(q=>`
+    <div class="quiz-item">
+      <div class="quiz-item-top">
+        <div class="quiz-q">${esc(q.question.substring(0,100))}…</div>
+        <span class="quiz-taux" style="color:${q.taux_reussite>=60?'#10B981':'#EF4444'}">${q.taux_reussite}%</span>
+      </div>
+      <div style="margin-top:5px;display:flex;align-items:center;gap:8px">
+        <span class="badge cat">${esc(stripEmoji(q.category))}</span>
+        <span style="font-size:11px;color:var(--gray-400)">👥${q.total} ✅${q.correctes} ❌${q.incorrectes}</span>
+      </div>
+      <div class="progress" style="margin-top:6px">
+        <div class="progress-fill" style="width:${q.taux_reussite}%;background:${q.taux_reussite>=60?'#10B981':'#EF4444'}"></div>
+      </div>
+    </div>`).join('');
+}
+
+async function loadConversations(){
+  const data=await api('/api/conversations?limit=100');
+  document.getElementById('conv-count').textContent=data.length+' entrées';
+  const tbody=document.getElementById('conv-body');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="4" class="empty">Aucune conversation.</td></tr>';return;}
+  tbody.innerHTML=data.map(c=>`<tr>
+    <td><strong>${esc(c.user_name||'—')}</strong></td>
+    <td style="max-width:200px">${esc((c.question||'').substring(0,90))}</td>
+    <td style="max-width:220px;color:var(--gray-600)">${esc((c.answer||'').substring(0,110))}…</td>
+    <td style="color:var(--gray-400);white-space:nowrap">${c.date||'—'}</td>
+  </tr>`).join('');
+}
+
+async function loadQuizStats(filter){
+  const data=await api('/api/quiz-stats?today='+filter);
+  const el=document.getElementById('quiz-stats-list');
+  if(!data.length){el.innerHTML='<div class="table-card"><p class="empty">Aucune donnée.</p></div>';return;}
+  el.innerHTML='<div class="table-card"><div style="padding:0 18px 4px">'+
+    data.map(q=>`<div class="quiz-item">
+      <div class="quiz-item-top">
+        <div class="quiz-q">${esc(q.question.substring(0,110))}…</div>
+        <span class="quiz-taux" style="color:${q.taux_reussite>=60?'#10B981':'#EF4444'}">${q.taux_reussite}%</span>
+      </div>
+      <div style="margin-top:5px;display:flex;gap:8px;align-items:center">
+        <span class="badge cat">${esc(stripEmoji(q.category))}</span>
+        <span style="font-size:11px;color:var(--gray-400)">👥${q.total} ✅${q.correctes} ❌${q.incorrectes}</span>
+      </div>
+      <div class="progress" style="margin-top:6px">
+        <div class="progress-fill" style="width:${q.taux_reussite}%;background:${q.taux_reussite>=60?'#10B981':'#EF4444'}"></div>
+      </div>
+    </div>`).join('')+'</div></div>';
+}
+
+async function loadQuizLog(){
+  const data=await api('/api/quiz-log?limit=100');
+  document.getElementById('quizlog-count').textContent=data.length+' entrées';
+  const tbody=document.getElementById('quizlog-body');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="7" class="empty">Aucune donnée.</td></tr>';return;}
+  tbody.innerHTML=data.map(q=>`<tr>
+    <td><strong>${esc(q.user_name||'—')}</strong></td>
+    <td><span class="badge cat">${esc(stripEmoji(q.category||''))}</span></td>
+    <td style="max-width:160px">${esc((q.question||'').substring(0,60))}…</td>
+    <td>${esc(q.selected_option||'—')}</td>
+    <td style="color:#065F46">${esc(q.correct_option||'—')}</td>
+    <td><span class="badge ${q.is_correct?'ok':'nok'}">${q.is_correct?'✅ Correct':'❌ Incorrect'}</span></td>
+    <td style="color:var(--gray-400);white-space:nowrap">${(q.date||'—').slice(11,16)}</td>
+  </tr>`).join('');
+}
+
+async function loadEleves() {
+  const data = await api('/api/eleves').catch(() => []);
+  document.getElementById('eleves-count').textContent = data.length + ' apprenants';
+
+  // ── Cartes élèves ────────────────────────────────────────────
+  const grid = document.getElementById('eleves-grid');
+  if (!data.length) {
+    grid.innerHTML = '<p class="empty">Aucun apprenant enregistré.</p>';
+    document.getElementById('eleves-tbody').innerHTML =
+      '<tr><td colspan="7" class="empty">Aucune donnée.</td></tr>';
+    return;
+  }
+
+  grid.innerHTML = data.map(e => {
+    const statusColor  = e.is_actif ? '#10B981' : '#EF4444';
+    const statusBg     = e.is_actif ? '#D1FAE5' : '#FEE2E2';
+    const statusText   = e.is_actif ? 'Actif' : 'Inactif';
+    const tauxColor    = e.taux_reussite >= 60 ? '#10B981' : (e.taux_reussite >= 40 ? '#F59E0B' : '#EF4444');
+    const maxDay       = Math.max(...e.questions_by_day.map(d => d.count), 1);
+
+    // Mini sparkline (barres jours)
+    const sparkBars = e.questions_by_day.map(d => {
+      const h = Math.max(4, Math.round((d.count / maxDay) * 32));
+      const isToday = d.date === new Date().toISOString().slice(0, 10);
+      const color = isToday ? '#4F46E5' : (d.count > 0 ? '#93C5FD' : '#E5E7EB');
+      return `<div title="${d.date}: ${d.count} question(s)" style="width:8px;height:${h}px;background:${color};border-radius:2px;flex-shrink:0"></div>`;
+    }).join('');
+
+    return `
+    <div style="background:white;border:1px solid var(--gray-200);border-radius:10px;padding:16px;box-shadow:var(--shadow);position:relative">
+      <!-- Header carte -->
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--gray-800)">${esc(e.name)}</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:2px">
+            Dernière activité : ${e.last_activity ? e.last_activity.slice(0,16) : '—'}
+          </div>
+        </div>
+        <span style="background:${statusBg};color:${statusColor};font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px">${statusText}</span>
+      </div>
+
+      <!-- Stats ligne -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="text-align:center;padding:8px;background:var(--primary-light);border-radius:8px">
+          <div style="font-size:20px;font-weight:700;color:var(--primary)">${e.total_questions}</div>
+          <div style="font-size:10px;color:var(--gray-400)">Questions</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:var(--success-light);border-radius:8px">
+          <div style="font-size:20px;font-weight:700;color:var(--success)">${e.total_quiz}</div>
+          <div style="font-size:10px;color:var(--gray-400)">Quiz</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:${e.taux_reussite>=60?'var(--success-light)':e.taux_reussite>=40?'var(--warning-light)':'var(--danger-light)'};border-radius:8px">
+          <div style="font-size:20px;font-weight:700;color:${tauxColor}">${e.taux_reussite}%</div>
+          <div style="font-size:10px;color:var(--gray-400)">Réussite</div>
+        </div>
+      </div>
+
+      <!-- Aujourd'hui -->
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray-600);margin-bottom:10px;padding:6px 10px;background:var(--gray-50);border-radius:6px">
+        <span>📅 Aujourd'hui :</span>
+        <span><strong>${e.questions_today}</strong> questions · <strong>${e.quiz_today}</strong> quiz</span>
+      </div>
+
+      <!-- Sparkline 7 jours -->
+      <div style="font-size:10px;color:var(--gray-400);margin-bottom:4px">Questions / 7 derniers jours</div>
+      <div style="display:flex;align-items:flex-end;gap:3px;height:36px">
+        ${sparkBars}
+        <div style="font-size:10px;color:var(--gray-400);margin-left:4px;line-height:1">7j</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // ── Tableau récapitulatif ─────────────────────────────────────
+  const tbody = document.getElementById('eleves-tbody');
+  tbody.innerHTML = data.map(e => `
+    <tr>
+      <td><strong>${esc(e.name)}</strong></td>
+      <td>
+        <span class="badge ${e.is_actif ? 'ok' : 'nok'}">${e.is_actif ? '✅ Actif' : '❌ Inactif'}</span>
+      </td>
+      <td style="text-align:center">${e.total_questions}</td>
+      <td style="text-align:center">${e.total_quiz} (${e.quiz_correct}✅ ${e.quiz_incorrect}❌)</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="progress" style="width:70px">
+            <div class="progress-fill" style="width:${e.taux_reussite}%;background:${e.taux_reussite>=60?'#10B981':e.taux_reussite>=40?'#F59E0B':'#EF4444'}"></div>
+          </div>
+          <span style="font-size:12px;font-weight:600">${e.taux_reussite}%</span>
+        </div>
+      </td>
+      <td style="text-align:center">
+        <span style="font-size:12px">${e.questions_today} q · ${e.quiz_today} qz</span>
+      </td>
+      <td style="font-size:11px;color:var(--gray-400)">
+        ${e.last_activity ? e.last_activity.slice(0,16) : '—'}
+      </td>
+    </tr>`).join('');
+}
+
+async function loadElevesAvancement() {
+  const data = await api('/api/eleves').catch(() => []);
+  const el = document.getElementById('chart-eleves-avancement');
+  if (!el) return;
+
+  if (!data.length) {
+    el.innerHTML = '<p class="empty" style="font-size:12px">Aucun apprenant enregistré.</p>';
+    return;
+  }
+
+  el.innerHTML = data.map(e => {
+    const taux    = e.taux_reussite;
+    const color   = taux >= 60 ? '#10B981' : taux >= 40 ? '#F59E0B' : '#EF4444';
+    const statusDot = e.is_actif
+      ? '<span style="width:7px;height:7px;background:#10B981;border-radius:50%;display:inline-block;margin-right:5px"></span>'
+      : '<span style="width:7px;height:7px;background:#EF4444;border-radius:50%;display:inline-block;margin-right:5px"></span>';
+
+    return `
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+        <div style="display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--gray-800)">
+          ${statusDot}${esc(e.name)}
+        </div>
+        <div style="display:flex;gap:10px;font-size:11px;color:var(--gray-400)">
+          <span>💬${e.total_questions}</span>
+          <span>🎯${e.total_quiz}</span>
+          <span style="font-weight:700;color:${color}">${taux}%</span>
+        </div>
+      </div>
+      <div style="background:var(--gray-200);border-radius:10px;height:7px">
+        <div style="width:${taux}%;height:7px;border-radius:10px;background:${color};transition:.3s"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function loadAll(){
+  await Promise.all([loadResume(),loadCharts(),loadTopDifficiles()]);
+}
+loadAll();
+setInterval(loadAll,60000);
+</script>
+</body>
+</html>

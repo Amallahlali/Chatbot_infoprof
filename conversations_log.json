@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "user_id": 1830834692,
+    "user_name": "Amel",
+    "question": "Salam c quoi une variable",
+    "answer": "**Salam! 😊**\n\nExcellente question pour débuter! Une **variable**, c'est comme une **boîte** où tu stockes des informations dans ton programme.\n\n## L'idée simple :\nImagine que tu as une boîte et tu écris dessus \"age\". Dedans, tu mets le nombre **15**. Plus tard, tu peux :\n- Regarder ce qu'il y a dedans (lire)\n- Changer le contenu (modifier)\n- Utiliser cette valeur dans des calculs\n\n## En Python, ça donne :\n\n```python\n# Créer une variable (on dit \"déclarer\")\nage = 15\nnom = \"Ahmed\"\nnote = 17.5\n\n# U",
+    "date": "2026-05-13 22:56:44"
+  },
+  {
+    "id": 2,
+    "user_id": 1830834692,
+    "user_name": "Amel",
+    "question": "Chno howa reseau informatique",
+    "answer": "**Salam! 😊**\n\nBonne question! Un **réseau informatique**, c'est tout simplement un **groupe d'ordinateurs connectés ensemble** pour partager des informations.\n\n## L'idée simple :\nImagine ton quartier : les maisons sont reliées par des routes pour que les gens puissent se visiter et échanger. Un réseau informatique, c'est pareil mais avec des ordinateurs! 🏠↔️🏠\n\n## Exemples concrets au Maroc 🇲🇦 :\n\n**1. Chez toi :**\n- Ton téléphone + ton PC + la tablette de ta sœur → tous connectés au **WiFi**\n- C'",
+    "date": "2026-05-13 23:10:04"
+  },
+  {
+    "id": 3,
+    "user_id": 1455513722,
+    "user_name": "Reda",
+    "question": "Salam",
+    "answer": "Wa Aleykoum Salam! 👋\n\nMerhba bik! Bienvenue, je suis là pour t'aider en informatique. 😊\n\n**Kifach n9der n3awnek?** Comment puis-je t'aider aujourd'hui?\n\nTu peux me poser des questions sur :\n- 💻 **Python** (les bases, boucles, fonctions...)\n- 📊 **Algorithmique** (organigrammes, structures...)\n- 🌐 **Réseaux** (Internet, adresses IP...)\n- 🖥️ **Systèmes d'exploitation** (Windows, Linux...)\n- ➕ **Mathématiques** liées à l'info\n\nN'hésite pas, pose ta question et on va la résoudre ensemble! 💪",
+    "date": "2026-05-13 23:15:23"
+  },
+  {
+    "id": 4,
+    "user_id": 1455513722,
+    "user_name": "Reda",
+    "question": "Chno howa l’algorithme",
+    "answer": "Excellente question pour commencer! 👍\n\n## C'est quoi un algorithme? 🤔\n\n**L'algorithme**, c'est comme une **recette de cuisine** pour l'ordinateur! C'est une suite d'instructions claires et précises pour résoudre un problème.\n\n### Exemple simple (f darija) 🥤\n\nAlgorithme pour préparer un verre d'eau:\n1. Prendre un verre\n2. Ouvrir le robinet\n3. Remplir le verre\n4. Fermer le robinet\n5. Boire l'eau\n\n### En informatique 💻\n\nUn algorithme c'est pareil! Par exemple, pour calculer la moyenne:\n\n```\nAlgorit",
+    "date": "2026-05-13 23:15:51"
+  },
+  {
+    "id": 5,
+    "user_id": 1455513722,
+    "user_name": "Reda",
+    "question": "3tini exercice f algo",
+    "answer": "Mezyan! Voici un exercice pour toi: 💪\n\n---\n\n## 📝 Exercice: Calculer le prix après réduction\n\n**Énoncé:**\n\nUn magasin offre une réduction de **20%** sur un produit si son prix dépasse **500 DH**.\n\nÉcris un algorithme qui:\n1. Demande le prix du produit\n2. Calcule le prix final (avec ou sans réduction)\n3. Affiche le prix à payer\n\n---\n\n### 🎯 Ce que tu dois faire:\n\n**Étape 1:** Identifie les variables nécessaires (prix initial, prix final...)\n\n**Étape 2:** Utilise une structure **SI...ALORS...SINON**",
+    "date": "2026-05-13 23:16:22"
+  },
+  {
+    "id": 6,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "salam ealikom chno howa algorithme",
+    "answer": "Wa alaykom salam! **Bonne question!** 😊\n\n## C'est quoi un algorithme?\n\nUn **algorithme**, c'est comme une **recette de cuisine** pour l'ordinateur! \n\n### Définition simple:\nUn algorithme est une **suite d'instructions précises et ordonnées** qui permettent de résoudre un problème ou d'accomplir une tâche.\n\n### Exemple concret (f darija):\nImagine que tu veux préparer un thé à la menthe:\n\n1. **Début**\n2. Chauffer l'eau\n3. Mettre le thé dans la théière\n4. Verser l'eau chaude\n5. Ajouter la menthe\n6.",
+    "date": "2026-05-17 21:05:18"
+  },
+  {
+    "id": 7,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "c quoi une variable ?",
+    "answer": "**Excellente question!** 😊\n\n## C'est quoi une variable?\n\nUne **variable**, c'est comme une **boîte** où tu peux stocker des informations (des données) dans la mémoire de l'ordinateur.\n\n### L'image simple (bhal f darija):\nImagine un **tiroir avec une étiquette** dessus:\n- **L'étiquette** = le nom de la variable (ex: \"Age\", \"Nom\")\n- **Le contenu du tiroir** = la valeur stockée (ex: 16, \"Ahmed\")\n\n### Les 3 choses importantes:\n\n1️⃣ **Nom** - pour identifier la variable (Age, Prix, Note...)\n2️⃣ **Typ",
+    "date": "2026-05-17 21:06:11"
+  },
+  {
+    "id": 8,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "stp 3tini la correction de ce exercice",
+    "answer": "**Salam!** 😊\n\nAh, je comprends que tu veux de l'aide avec un exercice, mais... **je ne vois pas l'exercice!** 📝\n\nTu as oublié de le partager. **Pas de problème!**\n\n### Voilà comment on va procéder:\n\n✅ **Envoie-moi l'énoncé de ton exercice**\n✅ **Dis-moi ce que tu as déjà essayé** (même si c'est pas complet!)\n✅ Je vais te **guider étape par étape** pour que tu trouves la solution toi-même\n\n### ⚠️ Important:\nJe ne vais **pas te donner la réponse directe** (sinon tu n'apprends pas, sah? 😉), mais je ",
+    "date": "2026-05-17 21:07:03"
+  },
+  {
+    "id": 9,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "salam",
+    "answer": "Salam! 😊\n\nMarhba bik! Bienvenue dans ton espace d'apprentissage en informatique.\n\nJe suis là pour t'aider avec toutes tes questions sur :\n- 💻 **Algorithmique** (les structures, les boucles, etc.)\n- 🔧 **Programmation Pascal**\n- 🌐 **Réseaux informatiques**\n- ⚙️ **Systèmes d'exploitation**\n- 📐 **Les mathématiques** pour l'informatique\n\nN'hésite pas à me poser tes questions, que ce soit sur un cours, un exercice, ou juste par curiosité. Ana hna bach n3awnek!\n\nAlors, kifach nmken n3awnek lyoum? Qu'es",
+    "date": "2026-05-17 21:11:07"
+  },
+  {
+    "id": 10,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "chno howa algorithme",
+    "answer": "Mezyan! Excellente question pour commencer! 🌟\n\n## C'est quoi un algorithme?\n\nUn **algorithme**, c'est tout simplement une **suite d'instructions** (des étapes) pour résoudre un problème ou accomplir une tâche.\n\n### Exemple de la vie quotidienne 🫖\nImagine que tu veux préparer un thé (atay):\n\n1. Mettre l'eau dans la bouilloire\n2. Faire bouillir l'eau\n3. Mettre le thé dans la théière\n4. Verser l'eau bouillante\n5. Ajouter le sucre\n6. Laisser infuser 3-5 minutes\n7. Servir\n\nHad chi kaml, c'est un algo",
+    "date": "2026-05-17 21:11:32"
+  },
+  {
+    "id": 11,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "c quoi une variable?",
+    "answer": "Excellente question! Continuons... 🎯\n\n## C'est quoi une variable?\n\nUne **variable**, c'est comme une **boîte** ou un **casier** dans la mémoire de l'ordinateur où tu peux stocker une information (valeur).\n\n### Exemple de la vie quotidienne 📦\n\nImagine des boîtes dans ta chambre:\n- Une boîte avec une étiquette \"**Age**\" → contient le nombre **16**\n- Une boîte avec une étiquette \"**Nom**\" → contient \"**Ahmed**\"\n- Une boîte avec une étiquette \"**Note**\" → contient **15.5**\n\nChaque boîte a:\n- Un **no",
+    "date": "2026-05-17 21:12:15"
+  },
+  {
+    "id": 12,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "stp bghit la correction de cet exercice",
+    "answer": "Salam! 😊\n\nDésolé, mais **je ne peux pas te donner la correction directement** d'un exercice. C'est important que tu apprennes en cherchant toi-même!\n\nMais **ana hna bach n3awnek**! 🤝\n\n## Ce que je peux faire pour toi:\n\n✅ **T'expliquer** les concepts nécessaires  \n✅ **Te guider** étape par étape  \n✅ **Vérifier** ta solution et te dire où tu t'es trompé  \n✅ **Te donner des indices** pour avancer  \n✅ **Répondre** à tes questions sur des points précis\n\n## Comment on peut travailler ensemble:\n\n1️⃣ **",
+    "date": "2026-05-17 21:13:04"
+  },
+  {
+    "id": 13,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "je veux un exercice de structure conditionnel",
+    "answer": "Mezyan! Voici un exercice sur les structures conditionnelles! 💪\n\n## Exercice : Calculateur de Mention 📚\n\n### Énoncé:\n\nÉcrire un algorithme puis un programme en Pascal qui:\n\n1. Demande à l'utilisateur de saisir sa **moyenne générale** (note sur 20)\n2. Affiche sa **mention** selon ces critères:\n\n- **Moyenne < 10** → \"Échec - Redoublement\"\n- **10 ≤ Moyenne < 12** → \"Passable\"\n- **12 ≤ Moyenne < 14** → \"Assez Bien\"\n- **14 ≤ Moyenne < 16** → \"Bien\"\n- **16 ≤ Moyenne ≤ 20** → \"Très Bien - Bravo!\"\n\n3. S",
+    "date": "2026-05-17 21:14:03"
+  },
+  {
+    "id": 14,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "salam",
+    "answer": "Salam! 🙋‍♂️\n\nLabas, bienvenue! Je suis là pour t'aider avec tes cours d'informatique du Tronc Commun. \n\nTu as des questions sur :\n- **L'Algorithmique** (les algorithmes, les structures...)\n- **Pascal** (la programmation)\n- **Les Réseaux** (Internet, protocoles...)\n- **Les Systèmes d'exploitation** (Windows, Linux...)\n- **Les Mathématiques** (logique, calculs binaires...)\n\nN'hésite pas, goul liya kifach n3awnek! 😊 Qu'est-ce que tu veux apprendre aujourd'hui?",
+    "date": "2026-05-23 17:23:27"
+  },
+  {
+    "id": 15,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "c quoi la difference entre reseau et reseau informatique",
+    "answer": "Bonne question ! Laisse-moi t'expliquer la différence 👍\n\n## **Réseau (en général)**\n\nUn réseau, c'est **tout système qui relie plusieurs éléments entre eux** pour permettre des échanges. Par exemple :\n- 🚂 **Réseau de transport** : routes, trains (kayربط les villes)\n- ⚡ **Réseau électrique** : fils et câbles qui distribuent l'électricité\n- 📞 **Réseau téléphonique** : lignes qui permettent d'appeler\n\n## **Réseau informatique**\n\nC'est **un type spécifique de réseau** qui relie des **ordinateurs et ",
+    "date": "2026-05-27 02:12:02"
+  },
+  {
+    "id": 16,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "c quoi une variable",
+    "answer": "Excellente question ! La **variable** est un concept super important en programmation 💡\n\n## **Définition simple**\n\nUne variable, c'est comme une **\"boîte\" dans la mémoire de l'ordinateur** où tu peux stocker une information (valeur).\n\n- Elle a un **nom** (pour l'identifier)\n- Elle contient une **valeur** (qui peut changer = variable!)\n- Elle a un **type** (nombre, texte, etc.)\n\n---\n\n## **Exemple concret** 🎯\n\nImagine que tu veux stocker ton âge :\n\n```pascal\nVAR\n  age : INTEGER;  { boîte nommée \"a",
+    "date": "2026-05-27 02:13:36"
+  },
+  {
+    "id": 17,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "c quoi un algorithme",
+    "answer": "Très bonne question ! L'**algorithme** est la BASE de tout en informatique 🎯\n\n## **Définition simple**\n\nUn algorithme, c'est une **suite d'instructions ordonnées** (étapes) pour résoudre un problème ou accomplir une tâche.\n\n**En darija** : algorithme = الخطوات li khassek تدير باش توصل لشي حاجة معينة, واحدة مورا واحدة! 📝\n\n---\n\n## **Exemple de la vie quotidienne** ☕\n\n**Problème** : Préparer un thé\n\n**Algorithme** :\n1. Faire bouillir l'eau\n2. Mettre le thé dans la théière\n3. Verser l'eau chaude\n4. ",
+    "date": "2026-05-27 22:36:33"
+  },
+  {
+    "id": 18,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "[IMAGE] stp je veux la correction de cet exercice",
+    "answer": "Salut ! 😊\n\nJe comprends que tu veux la correction, mais **je ne peux pas te donner la solution directement**. Mon rôle c'est de t'aider à comprendre et à trouver toi-même les réponses !\n\n**Laisse-moi t'expliquer l'exercice simplement :**\n\nImagine que tu es l'ordinateur et tu dois exécuter ces instructions **ligne par ligne, dans l'ordre**. À chaque fois qu'on te dit \"B ← 2\", ça veut dire \"mets la valeur 2 dans la variable B\". Ensuite tu passes à l'instruction suivante, et ainsi de suite.\n\nAu déb",
+    "date": "2026-05-27 22:57:58"
+  },
+  {
+    "id": 19,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "[IMAGE] stp je veux la correction de cet exercice",
+    "answer": "Salam! 😊\n\nJe comprends que tu veux la correction, **mais je ne peux pas te la donner directement**. Mon rôle est de t'aider à trouver la solution par toi-même - comme ça tu vas vraiment comprendre et apprendre!\n\n**Laisse-moi t'expliquer l'exercice :**\n\nTu as 4 variables (A, B, C, D) qui sont des entiers. Au début, elles sont toutes vides. Tu dois suivre les instructions **ligne par ligne**, et après chaque instruction, tu notes la nouvelle valeur de chaque variable dans le tableau.\n\nLa flèche ← ",
+    "date": "2026-05-27 18:48:11"
+  },
+  {
+    "id": 20,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "B=2",
+    "answer": "Mezyan! 👏 Bravo, c'est exactement ça!\n\nAprès la première instruction **B ← 2**, la variable B contient maintenant la valeur **2**.\n\nLes autres variables (A, C, D) restent vides pour le moment.\n\n**Passons à la deuxième instruction :**\n\n**C ← B + 3**\n\nRegarde bien cette instruction. Elle dit que C va prendre une valeur qui dépend de B.\n\nTu sais déjà que B = 2 maintenant.\n\n**Ta mission :** Quelle valeur va prendre C? \n\nCalcule : B + 3 = ?\n\nEssaie et dis-moi la réponse! 😊",
+    "date": "2026-05-27 18:49:46"
+  },
+  {
+    "id": 21,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "C=5",
+    "answer": "Excellent! 🎉 **C = 5**, parfait!\n\nTu comprends bien la logique : C ← B + 3 = 2 + 3 = 5\n\n**Passons à la troisième instruction :**\n\n**A ← C - B**\n\nMaintenant tu sais que :\n- B = 2\n- C = 5\n\n**Ta mission :** Quelle valeur va prendre A?\n\nCalcule : C - B = ?\n\nAllez, tu gères bien! 💪",
+    "date": "2026-05-27 18:50:49"
+  },
+  {
+    "id": 22,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "A=1",
+    "answer": "**Non, pas tout à fait!** 🤔 Mais c'est pas grave, on vérifie ensemble!\n\nRegarde bien le calcul :\n- C = 5\n- B = 2\n\n**A ← C - B**\n\nDonc : A ← 5 - 2 = ?\n\nRefais le calcul doucement : 5 - 2 = combien?\n\nEssaie encore une fois! 😊",
+    "date": "2026-05-27 18:51:30"
+  },
+  {
+    "id": 23,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "A=3",
+    "answer": "**Exactement! Bravo!** 🎉 \n\nA = 3, c'est correct! 5 - 2 = 3\n\nTu progresses bien! Maintenant on a :\n- A = 3\n- B = 2\n- C = 5\n- D = vide\n\n**Passons à la quatrième instruction :**\n\n**D ← A * 2**\n\nTu connais maintenant la valeur de A.\n\n**Ta mission :** Quelle valeur va prendre D?\n\nLe symbole * veut dire \"multiplier\" (×)\n\nCalcule : A * 2 = ?\n\nAllez, tu es sur la bonne voie! 💪",
+    "date": "2026-05-27 18:52:07"
+  },
+  {
+    "id": 24,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "D=9",
+    "answer": "**Oups, pas exactement!** 🤔\n\nRevérifions ensemble :\n- A = 3\n- L'instruction dit : **D ← A * 2**\n\nDonc : D ← 3 * 2 = ?\n\nLe symbole * c'est la **multiplication** (×)\n\n**Calcule bien :** 3 × 2 = combien?\n\nEssaie encore! 😊",
+    "date": "2026-05-27 18:52:50"
+  },
+  {
+    "id": 25,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "D=6",
+    "answer": "**Parfait! Bravo!** 🎉 \n\nD = 6, c'est juste! 3 × 2 = 6\n\nMaintenant on a :\n- A = 3\n- B = 2\n- C = 5\n- D = 6\n\n**Dernière instruction :**\n\n**B ← D + A**\n\nAttention ici! B avait déjà une valeur (2), mais elle va **changer** maintenant.\n\n**Ta mission :** Quelle est la **nouvelle** valeur de B?\n\nCalcule : D + A = ?\n\nAllez, dernière étape! 💪",
+    "date": "2026-05-27 18:53:18"
+  },
+  {
+    "id": 26,
+    "user_id": 6381473056,
+    "user_name": "Fatima Zahraa",
+    "question": "B=9",
+    "answer": "**Exactement! Très bien!** 🎉👏\n\nB = 9, c'est parfait! 6 + 3 = 9\n\n**Résultat final après toutes les instructions :**\n- A = 3\n- B = 9 (elle a changé de valeur!)\n- C = 5\n- D = 6\n\n---\n\n**Point important à retenir :** \nTu as vu que B avait d'abord la valeur 2, puis elle a changé pour devenir 9. En programmation, une variable peut **changer de valeur** plusieurs fois! \n\nMaintenant, tu peux remplir ton tableau avec toutes ces valeurs ligne par ligne. 📝\n\n**Mezyan 3lik!** Tu as très bien compris l'exercic",
+    "date": "2026-05-27 18:53:49"
+  },
+  {
+    "id": 27,
+    "user_id": 1455513722,
+    "user_name": "Reda",
+    "question": "C’est une science du traitement automatique de l’information",
+    "answer": "**Mezyan!** Tu parles de l'**informatique** ! 🖥️\n\n## Définition simple :\n\nL'**informatique** = **Informa**tion + automa**tique**\n\nC'est la science qui s'occupe du **traitement automatique de l'information** à l'aide d'ordinateurs.\n\n## Qu'est-ce que ça veut dire exactement ? 🤔\n\n1. **Information** : Les données (نصوص، صور، أرقام...)\n2. **Traitement** : Transformer, calculer, organiser ces données\n3. **Automatique** : Sans intervention humaine continue (l'ordinateur fait le travail)\n\n## Exemples co",
+    "date": "2026-05-28 08:02:01"
+  }
+]
